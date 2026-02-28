@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escaneo Educativo - Web</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Tesseract.js OCR -->
+    <script src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'></script>
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <!-- pdf.js (para leer PDFs) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Main Dashboard -->
+        <main id="home-view" class="view active">
+            <header>
+                <h1 class="fade-in">Bienvenido, Docente</h1>
+                <p class="fade-in-delay">Sistema de Escaneo Educativo - Telesecundaria</p>
+            </header>
+
+            <div class="grid-menu">
+                <button class="menu-card" onclick="switchView('scan-view')">
+                    <ion-icon name="camera-outline"></ion-icon>
+                    <span>Escanear Trabajo</span>
+                </button>
+                <button class="menu-card" onclick="switchView('history-view')">
+                    <ion-icon name="time-outline"></ion-icon>
+                    <span>Historial</span>
+                </button>
+                <button class="menu-card">
+                    <ion-icon name="stats-chart-outline"></ion-icon>
+                    <span>Reportes</span>
+                </button>
+                <button class="menu-card">
+                    <ion-icon name="settings-outline"></ion-icon>
+                    <span>Ajustes</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- Scanner View -->
+        <section id="scan-view" class="view">
+            <nav class="top-nav">
+                <button onclick="switchView('home-view')"><ion-icon name="arrow-back-outline"></ion-icon></button>
+                <h2>Escaneando...</h2>
+            </nav>
+
+            <div class="scanner-container">
+                <video id="webcam" autoplay playsinline></video>
+                <div class="scan-overlay"></div>
+                <canvas id="photo-canvas" style="display:none;"></canvas>
+            </div>
+
+            <div class="controls">
+                <button id="capture-btn" class="main-btn">
+                    <ion-icon name="scan-circle"></ion-icon>
+                    Capturar y Analizar
+                </button>
+                <input type="file" id="file-input" accept="image/*,.pdf" class="hidden">
+                <label for="file-input" class="secondary-btn">
+                    <ion-icon name="image-outline"></ion-icon>
+                    Subir Imagen
+                </label>
+            </div>
+
+            <!-- Loader -->
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+                <p id="loader-text">Procesando texto con IA...</p>
+            </div>
+        </section>
+
+        <!-- Results View -->
+        <section id="result-view" class="view">
+            <nav class="top-nav">
+                <button onclick="switchView('scan-view')"><ion-icon name="arrow-back-outline"></ion-icon></button>
+                <h2>Resultados</h2>
+            </nav>
+
+            <div class="results-content">
+                <div class="score-card">
+                    <span class="label">Calificación de Redacción</span>
+                    <span id="score-value">0.0</span>
+                </div>
+
+                <h3>Texto Analizado</h3>
+                <div id="highlighted-text" class="text-container"></div>
+
+                <h3>Sugerencias Pedagógicas</h3>
+                <div id="suggestions-list"></div>
+
+                <button class="main-btn" onclick="generateReport()">
+                    <ion-icon name="download-outline"></ion-icon>
+                    Descargar reporte PDF
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
